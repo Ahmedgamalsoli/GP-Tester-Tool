@@ -34,3 +34,30 @@
     #     old_title_bar = layout.itemAt(0).widget()
     #     old_title_bar.deleteLater()
     #     layout.insertWidget(0, new_title_bar)
+
+
+        # Execute button (responsive size)
+        execute_btn = QPushButton("Execute Security Access")
+        execute_btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        btn_font = QFont("Arial", 12, QFont.Bold)
+        btn_font.setPixelSize(int(self.height() * 0.025))
+        execute_btn.setFont(btn_font)
+        execute_btn.setMinimumHeight(int(self.height() * 0.08))
+        execute_btn.setStyleSheet("""
+            QPushButton {
+                background-color: #2ecc71;
+                color: white;
+                border-radius: 8px;
+                padding: 10px;
+                min-width: 200px;
+            }
+            QPushButton:hover {
+                background-color: #27ae60;
+            }
+            QPushButton:disabled {
+                background-color: #bdc3c7;
+            }
+        """)
+        execute_btn.clicked.connect(self.execute_security_access)
+        content_layout.addWidget(execute_btn, alignment=Qt.AlignCenter)
+        
